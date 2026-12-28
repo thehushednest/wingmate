@@ -1,0 +1,754 @@
+[
+  {
+    "annotations" : {
+      "readOnlyHint" : true
+    },
+    "description" : "List running apps.",
+    "inputSchema" : {
+      "properties" : {
+
+      },
+      "required" : [
+
+      ],
+      "type" : "object"
+    },
+    "name" : "apps"
+  },
+  {
+    "annotations" : {
+      "readOnlyHint" : true
+    },
+    "description" : "Read an app's front window as text: one line per element, with an id. Fast; does not disturb the user.",
+    "inputSchema" : {
+      "properties" : {
+        "app" : {
+          "description" : "App name, or pid:N. Default: the front app, which is often the user's terminal, so name it.",
+          "type" : "string"
+        },
+        "limit" : {
+          "description" : "Most elements, default 350",
+          "type" : "integer"
+        },
+        "menus" : {
+          "description" : "Include the menu bar",
+          "type" : "boolean"
+        }
+      },
+      "required" : [
+
+      ],
+      "type" : "object"
+    },
+    "name" : "look"
+  },
+  {
+    "description" : "See an app's window as a picture. Brings the app to the front unless whole_display.",
+    "inputSchema" : {
+      "properties" : {
+        "app" : {
+          "description" : "App name, or pid:N. Default: the front app, which is often the user's terminal, so name it.",
+          "type" : "string"
+        },
+        "every" : {
+          "description" : "Seconds between frames, default 0.5",
+          "type" : "number"
+        },
+        "frames" : {
+          "description" : "Several pictures over time, 2 to 8, to follow movement or a video",
+          "type" : "integer"
+        },
+        "whole_display" : {
+          "description" : "Capture the whole main display",
+          "type" : "boolean"
+        }
+      },
+      "required" : [
+
+      ],
+      "type" : "object"
+    },
+    "name" : "screenshot"
+  },
+  {
+    "annotations" : {
+      "destructiveHint" : true
+    },
+    "description" : "Run several steps in order in one app and return what changed. Stops at the first problem.",
+    "inputSchema" : {
+      "properties" : {
+        "app" : {
+          "description" : "App name, or pid:N. Default: the front app, which is often the user's terminal, so name it.",
+          "type" : "string"
+        },
+        "steps" : {
+          "items" : {
+            "properties" : {
+              "app" : {
+                "description" : "open: app to open; later steps go to it",
+                "type" : "string"
+              },
+              "button" : {
+                "enum" : [
+                  "left",
+                  "right"
+                ],
+                "type" : "string"
+              },
+              "change" : {
+                "description" : "wait: until anything in the window changes",
+                "type" : "boolean"
+              },
+              "count" : {
+                "description" : "click: 2 for double click. key: repeats",
+                "type" : "integer"
+              },
+              "do" : {
+                "enum" : [
+                  "open",
+                  "click",
+                  "type",
+                  "key",
+                  "menu",
+                  "scroll",
+                  "drag",
+                  "path",
+                  "wait",
+                  "handover",
+                  "watch"
+                ],
+                "type" : "string"
+              },
+              "dx" : {
+                "description" : "scroll: lines, positive is right",
+                "type" : "integer"
+              },
+              "dy" : {
+                "description" : "scroll: lines, positive is down",
+                "type" : "integer"
+              },
+              "for" : {
+                "description" : "wait: until this text appears",
+                "type" : "string"
+              },
+              "id" : {
+                "description" : "Element id from look, without brackets",
+                "type" : "integer"
+              },
+              "key" : {
+                "description" : "key: such as return, cmd+s, shift+tab",
+                "type" : "string"
+              },
+              "kind" : {
+                "description" : "With target: Button, TextField, Link, ...",
+                "type" : "string"
+              },
+              "mouse" : {
+                "description" : "click: use a real mouse click if a press had no effect",
+                "type" : "boolean"
+              },
+              "path" : {
+                "description" : "menu: such as File > Export. Faster and safer than clicking through menus",
+                "type" : "string"
+              },
+              "points" : {
+                "description" : "path: [[x, y], ...] in the last screenshot, drawn in one stroke",
+                "items" : {
+                  "items" : {
+                    "type" : "number"
+                  },
+                  "type" : "array"
+                },
+                "type" : "array"
+              },
+              "replace" : {
+                "description" : "type: replace the field's content",
+                "type" : "boolean"
+              },
+              "rules" : {
+                "description" : "watch: react on this computer within a fraction of a second, without asking you",
+                "items" : {
+                  "properties" : {
+                    "steps" : {
+                      "items" : {
+                        "properties" : {
+                          "app" : {
+                            "description" : "open: app to open; later steps go to it",
+                            "type" : "string"
+                          },
+                          "button" : {
+                            "enum" : [
+                              "left",
+                              "right"
+                            ],
+                            "type" : "string"
+                          },
+                          "change" : {
+                            "description" : "wait: until anything in the window changes",
+                            "type" : "boolean"
+                          },
+                          "count" : {
+                            "description" : "click: 2 for double click. key: repeats",
+                            "type" : "integer"
+                          },
+                          "do" : {
+                            "enum" : [
+                              "open",
+                              "click",
+                              "type",
+                              "key",
+                              "menu",
+                              "scroll",
+                              "drag",
+                              "path",
+                              "wait",
+                              "handover"
+                            ],
+                            "type" : "string"
+                          },
+                          "dx" : {
+                            "description" : "scroll: lines, positive is right",
+                            "type" : "integer"
+                          },
+                          "dy" : {
+                            "description" : "scroll: lines, positive is down",
+                            "type" : "integer"
+                          },
+                          "for" : {
+                            "description" : "wait: until this text appears",
+                            "type" : "string"
+                          },
+                          "id" : {
+                            "description" : "Element id from look, without brackets",
+                            "type" : "integer"
+                          },
+                          "key" : {
+                            "description" : "key: such as return, cmd+s, shift+tab",
+                            "type" : "string"
+                          },
+                          "kind" : {
+                            "description" : "With target: Button, TextField, Link, ...",
+                            "type" : "string"
+                          },
+                          "mouse" : {
+                            "description" : "click: use a real mouse click if a press had no effect",
+                            "type" : "boolean"
+                          },
+                          "path" : {
+                            "description" : "menu: such as File > Export. Faster and safer than clicking through menus",
+                            "type" : "string"
+                          },
+                          "points" : {
+                            "description" : "path: [[x, y], ...] in the last screenshot, drawn in one stroke",
+                            "items" : {
+                              "items" : {
+                                "type" : "number"
+                              },
+                              "type" : "array"
+                            },
+                            "type" : "array"
+                          },
+                          "replace" : {
+                            "description" : "type: replace the field's content",
+                            "type" : "boolean"
+                          },
+                          "seconds" : {
+                            "description" : "wait: at most, up to 20. key: hold it down this long. handover: at most, up to 180",
+                            "type" : "number"
+                          },
+                          "target" : {
+                            "description" : "Element label, instead of id. Works without look, waits up to 3 s for it to appear, and must match one element",
+                            "type" : "string"
+                          },
+                          "text" : {
+                            "description" : "type: text to type. handover: what the user should do, such as typing their password; it waits until they are done",
+                            "type" : "string"
+                          },
+                          "to_x" : {
+                            "description" : "drag: end pixel in the last screenshot",
+                            "type" : "number"
+                          },
+                          "to_y" : {
+                            "description" : "See to_x",
+                            "type" : "number"
+                          },
+                          "x" : {
+                            "description" : "Pixel in the last screenshot, if there is no id",
+                            "type" : "number"
+                          },
+                          "y" : {
+                            "description" : "See x",
+                            "type" : "number"
+                          }
+                        },
+                        "required" : [
+                          "do"
+                        ],
+                        "type" : "object"
+                      },
+                      "maxItems" : 10,
+                      "type" : "array"
+                    },
+                    "times" : {
+                      "description" : "How often this may run, default 1",
+                      "type" : "integer"
+                    },
+                    "when" : {
+                      "description" : "Text that newly appears",
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [
+                    "when",
+                    "steps"
+                  ],
+                  "type" : "object"
+                },
+                "maxItems" : 8,
+                "type" : "array"
+              },
+              "seconds" : {
+                "description" : "wait: at most, up to 20. watch: at most, up to 120. key: hold it down this long. handover: at most, up to 180",
+                "type" : "number"
+              },
+              "target" : {
+                "description" : "Element label, instead of id. Works without look, waits up to 3 s for it to appear, and must match one element",
+                "type" : "string"
+              },
+              "text" : {
+                "description" : "type: text to type. handover: what the user should do, such as typing their password; it waits until they are done",
+                "type" : "string"
+              },
+              "to_x" : {
+                "description" : "drag: end pixel in the last screenshot",
+                "type" : "number"
+              },
+              "to_y" : {
+                "description" : "See to_x",
+                "type" : "number"
+              },
+              "until" : {
+                "description" : "watch: end when this text is on screen; otherwise it ends once every rule is used up",
+                "type" : "string"
+              },
+              "x" : {
+                "description" : "Pixel in the last screenshot, if there is no id",
+                "type" : "number"
+              },
+              "y" : {
+                "description" : "See x",
+                "type" : "number"
+              }
+            },
+            "required" : [
+              "do"
+            ],
+            "type" : "object"
+          },
+          "maxItems" : 40,
+          "minItems" : 1,
+          "type" : "array"
+        }
+      },
+      "required" : [
+        "steps"
+      ],
+      "type" : "object"
+    },
+    "name" : "act"
+  },
+  {
+    "annotations" : {
+      "readOnlyHint" : true
+    },
+    "description" : "List saved routines and the values they need.",
+    "inputSchema" : {
+      "properties" : {
+
+      },
+      "required" : [
+
+      ],
+      "type" : "object"
+    },
+    "name" : "routines"
+  },
+  {
+    "description" : "Save steps to replay later, when the user wants that. Use target, not id or coordinates. Write {{name}} where a value changes. Never save passwords.",
+    "inputSchema" : {
+      "properties" : {
+        "about" : {
+          "description" : "What it does",
+          "type" : "string"
+        },
+        "app" : {
+          "description" : "App the steps run in, unless the first step is open",
+          "type" : "string"
+        },
+        "name" : {
+          "description" : "Such as weekly-report",
+          "type" : "string"
+        },
+        "replace" : {
+          "description" : "Overwrite",
+          "type" : "boolean"
+        },
+        "steps" : {
+          "items" : {
+            "properties" : {
+              "app" : {
+                "description" : "open: app to open; later steps go to it",
+                "type" : "string"
+              },
+              "button" : {
+                "enum" : [
+                  "left",
+                  "right"
+                ],
+                "type" : "string"
+              },
+              "change" : {
+                "description" : "wait: until anything in the window changes",
+                "type" : "boolean"
+              },
+              "count" : {
+                "description" : "click: 2 for double click. key: repeats",
+                "type" : "integer"
+              },
+              "do" : {
+                "enum" : [
+                  "open",
+                  "click",
+                  "type",
+                  "key",
+                  "menu",
+                  "scroll",
+                  "drag",
+                  "path",
+                  "wait",
+                  "handover",
+                  "watch"
+                ],
+                "type" : "string"
+              },
+              "dx" : {
+                "description" : "scroll: lines, positive is right",
+                "type" : "integer"
+              },
+              "dy" : {
+                "description" : "scroll: lines, positive is down",
+                "type" : "integer"
+              },
+              "for" : {
+                "description" : "wait: until this text appears",
+                "type" : "string"
+              },
+              "id" : {
+                "description" : "Element id from look, without brackets",
+                "type" : "integer"
+              },
+              "key" : {
+                "description" : "key: such as return, cmd+s, shift+tab",
+                "type" : "string"
+              },
+              "kind" : {
+                "description" : "With target: Button, TextField, Link, ...",
+                "type" : "string"
+              },
+              "mouse" : {
+                "description" : "click: use a real mouse click if a press had no effect",
+                "type" : "boolean"
+              },
+              "path" : {
+                "description" : "menu: such as File > Export. Faster and safer than clicking through menus",
+                "type" : "string"
+              },
+              "points" : {
+                "description" : "path: [[x, y], ...] in the last screenshot, drawn in one stroke",
+                "items" : {
+                  "items" : {
+                    "type" : "number"
+                  },
+                  "type" : "array"
+                },
+                "type" : "array"
+              },
+              "replace" : {
+                "description" : "type: replace the field's content",
+                "type" : "boolean"
+              },
+              "rules" : {
+                "description" : "watch: react on this computer within a fraction of a second, without asking you",
+                "items" : {
+                  "properties" : {
+                    "steps" : {
+                      "items" : {
+                        "properties" : {
+                          "app" : {
+                            "description" : "open: app to open; later steps go to it",
+                            "type" : "string"
+                          },
+                          "button" : {
+                            "enum" : [
+                              "left",
+                              "right"
+                            ],
+                            "type" : "string"
+                          },
+                          "change" : {
+                            "description" : "wait: until anything in the window changes",
+                            "type" : "boolean"
+                          },
+                          "count" : {
+                            "description" : "click: 2 for double click. key: repeats",
+                            "type" : "integer"
+                          },
+                          "do" : {
+                            "enum" : [
+                              "open",
+                              "click",
+                              "type",
+                              "key",
+                              "menu",
+                              "scroll",
+                              "drag",
+                              "path",
+                              "wait",
+                              "handover"
+                            ],
+                            "type" : "string"
+                          },
+                          "dx" : {
+                            "description" : "scroll: lines, positive is right",
+                            "type" : "integer"
+                          },
+                          "dy" : {
+                            "description" : "scroll: lines, positive is down",
+                            "type" : "integer"
+                          },
+                          "for" : {
+                            "description" : "wait: until this text appears",
+                            "type" : "string"
+                          },
+                          "id" : {
+                            "description" : "Element id from look, without brackets",
+                            "type" : "integer"
+                          },
+                          "key" : {
+                            "description" : "key: such as return, cmd+s, shift+tab",
+                            "type" : "string"
+                          },
+                          "kind" : {
+                            "description" : "With target: Button, TextField, Link, ...",
+                            "type" : "string"
+                          },
+                          "mouse" : {
+                            "description" : "click: use a real mouse click if a press had no effect",
+                            "type" : "boolean"
+                          },
+                          "path" : {
+                            "description" : "menu: such as File > Export. Faster and safer than clicking through menus",
+                            "type" : "string"
+                          },
+                          "points" : {
+                            "description" : "path: [[x, y], ...] in the last screenshot, drawn in one stroke",
+                            "items" : {
+                              "items" : {
+                                "type" : "number"
+                              },
+                              "type" : "array"
+                            },
+                            "type" : "array"
+                          },
+                          "replace" : {
+                            "description" : "type: replace the field's content",
+                            "type" : "boolean"
+                          },
+                          "seconds" : {
+                            "description" : "wait: at most, up to 20. key: hold it down this long. handover: at most, up to 180",
+                            "type" : "number"
+                          },
+                          "target" : {
+                            "description" : "Element label, instead of id. Works without look, waits up to 3 s for it to appear, and must match one element",
+                            "type" : "string"
+                          },
+                          "text" : {
+                            "description" : "type: text to type. handover: what the user should do, such as typing their password; it waits until they are done",
+                            "type" : "string"
+                          },
+                          "to_x" : {
+                            "description" : "drag: end pixel in the last screenshot",
+                            "type" : "number"
+                          },
+                          "to_y" : {
+                            "description" : "See to_x",
+                            "type" : "number"
+                          },
+                          "x" : {
+                            "description" : "Pixel in the last screenshot, if there is no id",
+                            "type" : "number"
+                          },
+                          "y" : {
+                            "description" : "See x",
+                            "type" : "number"
+                          }
+                        },
+                        "required" : [
+                          "do"
+                        ],
+                        "type" : "object"
+                      },
+                      "maxItems" : 10,
+                      "type" : "array"
+                    },
+                    "times" : {
+                      "description" : "How often this may run, default 1",
+                      "type" : "integer"
+                    },
+                    "when" : {
+                      "description" : "Text that newly appears",
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [
+                    "when",
+                    "steps"
+                  ],
+                  "type" : "object"
+                },
+                "maxItems" : 8,
+                "type" : "array"
+              },
+              "seconds" : {
+                "description" : "wait: at most, up to 20. watch: at most, up to 120. key: hold it down this long. handover: at most, up to 180",
+                "type" : "number"
+              },
+              "target" : {
+                "description" : "Element label, instead of id. Works without look, waits up to 3 s for it to appear, and must match one element",
+                "type" : "string"
+              },
+              "text" : {
+                "description" : "type: text to type. handover: what the user should do, such as typing their password; it waits until they are done",
+                "type" : "string"
+              },
+              "to_x" : {
+                "description" : "drag: end pixel in the last screenshot",
+                "type" : "number"
+              },
+              "to_y" : {
+                "description" : "See to_x",
+                "type" : "number"
+              },
+              "until" : {
+                "description" : "watch: end when this text is on screen; otherwise it ends once every rule is used up",
+                "type" : "string"
+              },
+              "x" : {
+                "description" : "Pixel in the last screenshot, if there is no id",
+                "type" : "number"
+              },
+              "y" : {
+                "description" : "See x",
+                "type" : "number"
+              }
+            },
+            "required" : [
+              "do"
+            ],
+            "type" : "object"
+          },
+          "maxItems" : 40,
+          "minItems" : 1,
+          "type" : "array"
+        }
+      },
+      "required" : [
+        "name",
+        "about",
+        "steps"
+      ],
+      "type" : "object"
+    },
+    "name" : "save_routine"
+  },
+  {
+    "annotations" : {
+      "destructiveHint" : true
+    },
+    "description" : "Replay a saved routine. The same safety checks apply.",
+    "inputSchema" : {
+      "properties" : {
+        "name" : {
+          "description" : "Routine name",
+          "type" : "string"
+        },
+        "values" : {
+          "additionalProperties" : {
+            "type" : "string"
+          },
+          "type" : "object"
+        }
+      },
+      "required" : [
+        "name"
+      ],
+      "type" : "object"
+    },
+    "name" : "run_routine"
+  },
+  {
+    "annotations" : {
+      "readOnlyHint" : true
+    },
+    "description" : "Draw highlights with labels on the user's screen, to point things out. Clicks nothing.",
+    "inputSchema" : {
+      "properties" : {
+        "marks" : {
+          "items" : {
+            "properties" : {
+              "h" : {
+                "description" : "Height",
+                "type" : "number"
+              },
+              "id" : {
+                "description" : "Element id",
+                "type" : "integer"
+              },
+              "label" : {
+                "description" : "Short label",
+                "type" : "string"
+              },
+              "w" : {
+                "description" : "Width",
+                "type" : "number"
+              },
+              "x" : {
+                "description" : "Left, in the last screenshot",
+                "type" : "number"
+              },
+              "y" : {
+                "description" : "Top",
+                "type" : "number"
+              }
+            },
+            "required" : [
+
+            ],
+            "type" : "object"
+          },
+          "type" : "array"
+        },
+        "seconds" : {
+          "description" : "How long, default 6",
+          "type" : "number"
+        }
+      },
+      "required" : [
+        "marks"
+      ],
+      "type" : "object"
+    },
+    "name" : "show"
+  }
+]
+

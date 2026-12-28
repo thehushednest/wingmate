@@ -1,0 +1,7 @@
+# Only what speaking needs. supertonic itself also lists parts for downloading and saving, which Wingmate does not use.
+supertonic==1.3.1
+onnxruntime==1.32.0
+numpy==2.5.5
+flatbuffers==26.12.11
+protobuf==7.37.1
+packaging==26.4

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ApplicationIcon>../../assets/wingmate.ico</ApplicationIcon>
+    <AssemblyName>wingmate-start</AssemblyName>
+  </PropertyGroup>
+</Project>

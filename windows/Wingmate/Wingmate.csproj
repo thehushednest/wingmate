@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The version gives access to the text recognition and the voices that are part of Windows. -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Only for the icon near the clock. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Lets the project compile on macOS and Linux too. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>wingmate</AssemblyName>
+    <RootNamespace>Wingmate</RootNamespace>
+    <ApplicationIcon>../../assets/wingmate.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup><EmbeddedResource Include="../../skills/wingmate/SKILL.md" LogicalName="SKILL.md" /><EmbeddedResource Include="../../assets/wing.png" LogicalName="wing.png" /></ItemGroup>
+  <ItemGroup><Using Remove="System.Windows.Forms" /><Using Remove="System.Drawing" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../Wingmate.Core/Wingmate.Core.csproj" /></ItemGroup>
+</Project>
